@@ -192,7 +192,7 @@ const cases = [
       "American Horror Story"
     ],
     color: "#00D4FF",
-    image: "/assets/huluween/geral_todos.jpg",
+    image: "/assets/huluween/huluween_header.jpg",
     evidences: [
       {
         type: "image",
