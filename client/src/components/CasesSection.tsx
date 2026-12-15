@@ -4,7 +4,7 @@
    ============================================================ */
 
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Globe, Building2, TrendingUp, ChevronDown, ChevronUp } from "lucide-react";
+import { ExternalLink, Globe, Building2, TrendingUp, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
 import EvidenceGallery, { type Evidence } from "./EvidenceGallery";
 
 const CASES_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663747808873/FfsF68pckBa2uV6MzkU5TV/cases-bg-QeazzTAEWuWpntiEmDoMC7.webp";
@@ -158,6 +158,143 @@ const cases = [
         caption: "Lançamento 2026: Equipamento Flash (Sorvete Americano)" 
       }
     ] as Evidence[]
+  },
+  {
+    id: 4,
+    tag: "Entretenimento & Real-Time",
+    icon: Sparkles,
+    title: "Huluween — Disney+",
+    subtitle: "Conceito Criativo, Ativação com 13 Influenciadores no Baile da Sephora e Takeover em Tempo Real",
+    year: "2026",
+    location: "São Paulo, Brasil",
+    desafios: [
+      "Posicionamento de Catálogo no Brasil: O Huluween é a programação temática de Halloween do Hulu que, no Brasil, entra dentro do catálogo do Disney+ — reunindo filmes, séries e episódios especiais de terror, suspense, comédia sombria e opções para toda a família. O desafio era gerar impacto cultural imediato e fixar essa identidade no público brasileiro.",
+      "Destaque para o Carro-Chefe: Transformar American Horror Story no grande protagonista visual e narrativo da ativação durante um dos eventos mais disputados do calendário de Halloween, o Baile da Sephora.",
+      "Orquestração ao Vivo de 13 Influenciadores: Coordenar simultaneamente conceito criativo, produção, agência e 13 talentos de alto alcance sob a pressão de um evento ao vivo, sem perder consistência estética nem timing editorial.",
+      "Takeover em Tempo Real nas Redes Oficiais: Preparar e executar a tomada das redes oficiais do Hulu (@hulubrasil) em tempo real para converter o buzz presencial do baile em explosão imediata de audiência e engajamento digital."
+    ],
+    solucoes: [
+      "Desenvolvimento de Conceito & Direção Narrativa: Estruturei o conceito da ação conectando a estética icônica de American Horror Story ao posicionamento 'O Disney+ tem terror', integrando ambientação, figurinos e pontos de branding (como o pin oficial Disney+).",
+      "Preparação para Takeover Real-Time: Desenhei o fluxo editorial e operacional para o takeover das redes oficiais do Hulu em tempo real, garantindo cadência de publicações, unidade visual no feed e resposta rápida ao ritmo do evento.",
+      "Interface Direta com Agência e Influenciadores ao Vivo: Conduzi o contato e o alinhamento em tempo real entre agência, equipe de produção e os 13 influenciadores convidados durante todo o Baile da Sephora, assegurando entregas sincronizadas e máxima força de repercussão."
+    ],
+    impactos: [
+      "Explosão Imediata de Seguidores (~10 mil no mesmo dia): A combinação entre presença de alto impacto no Baile da Sephora e o takeover ao vivo trouxe cerca de 10 mil novos seguidores para a página oficial já no dia da ação.",
+      "Crescimento Sustentado (~80 mil novos seguidores na semana): A reverberação orgânica dos 13 influenciadores e do acervo publicado no feed ampliou a base em aproximadamente 80 mil seguidores ao longo da semana.",
+      "+400% de Engajamento na Página: O volume de interações, compartilhamentos e menções saltou 400%, consolidando o Huluween no Disney+ como um dos grandes destaques digitais da temporada de Halloween."
+    ],
+    results: [
+      "+400% Engajamento",
+      "~10 mil Seguidores no Dia",
+      "~80 mil Seguidores na Semana",
+      "13 Influenciadores • Baile da Sephora",
+      "Takeover Real-Time @hulubrasil",
+      "American Horror Story"
+    ],
+    color: "#00D4FF",
+    image: "/assets/huluween/geral_todos.jpg",
+    evidences: [
+      {
+        type: "image",
+        tier: "hero",
+        badge: "Foto Principal • Elenco Completo",
+        label: "Huluween no Baile da Sephora — 13 Influenciadores",
+        sublabel: "Ativação oficial Disney+ / Hulu com conceito inspirado em American Horror Story",
+        url: "/assets/huluween/geral_todos.jpg",
+        caption: "Foto Principal — Elenco completo com os 13 influenciadores no Baile da Sephora (Huluween • Disney+)"
+      },
+      {
+        type: "image",
+        tier: "takeover",
+        badge: "Take Over • Tempo Real",
+        label: "Take Over Oficial — @hulubrasil",
+        sublabel: "Tomada sincronizada do feed oficial durante o Baile da Sephora com cobertura em tempo real junto à agência e influenciadores: ~10 mil novos seguidores no mesmo dia, ~80 mil na semana e +400% de engajamento.",
+        url: "/assets/huluween/take_over_paginaoficial.jpg",
+        fallbackUrl: "/assets/ESCOLHIDAS/take_over_paginaoficial.heic",
+        caption: "Take Over da página oficial @hulubrasil em tempo real"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Influencer",
+        label: "Di Ferrero",
+        sublabel: "Baile da Sephora • Huluween",
+        url: "/assets/huluween/di_ferrero.jpg",
+        caption: "Di Ferrero — Ativação Huluween Disney+ no Baile da Sephora"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Influencer",
+        label: "Isabeli Fontana",
+        sublabel: "Baile da Sephora • Huluween",
+        url: "/assets/huluween/isabeli_fontana.jpg",
+        caption: "Isabeli Fontana — Ativação Huluween Disney+ no Baile da Sephora"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Influencer",
+        label: "Beta Boechat",
+        sublabel: "Baile da Sephora • Huluween",
+        url: "/assets/huluween/beta_boechat.jpg",
+        caption: "Beta Boechat — Ativação Huluween Disney+ no Baile da Sephora"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Influencer",
+        label: "Gabb",
+        sublabel: "Baile da Sephora • Huluween",
+        url: "/assets/huluween/gabb.jpg",
+        caption: "Gabb — Ativação Huluween Disney+ no Baile da Sephora"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Influencer",
+        label: "Heyoon Jeong",
+        sublabel: "Baile da Sephora • Huluween",
+        url: "/assets/huluween/heyoon_jeong.jpg",
+        caption: "Heyoon Jeong — Ativação Huluween Disney+ no Baile da Sephora"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Influencer",
+        label: "Júnior Caldeirão",
+        sublabel: "Baile da Sephora • Huluween",
+        url: "/assets/huluween/caldeirao.jpg",
+        caption: "Júnior Caldeirão — Ativação Huluween Disney+ no Baile da Sephora"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Influencer",
+        label: "Rafael Santos",
+        sublabel: "Baile da Sephora • Huluween",
+        url: "/assets/huluween/rafael_santos_2867.jpg",
+        caption: "Rafael Santos — Ativação Huluween Disney+ no Baile da Sephora"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Influencer",
+        label: "Fernanda Esteves",
+        sublabel: "Baile da Sephora • Huluween",
+        url: "/assets/huluween/fernanda_esteves_3001.jpg",
+        caption: "Fernanda Esteves — Ativação Huluween Disney+ no Baile da Sephora"
+      },
+      {
+        type: "image",
+        tier: "individual",
+        badge: "Produção",
+        label: "Pin Oficial Disney+",
+        sublabel: "Detalhe de Produção",
+        url: "/assets/huluween/detalhe_pin_2878.jpg",
+        caption: "Detalhe de Produção — Pin Oficial Disney+"
+      }
+    ] as Evidence[]
   }
 ];
 
@@ -221,7 +358,7 @@ export default function CasesSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {cases.map((item, i) => (
             <div
               key={item.id}
@@ -288,7 +425,7 @@ export default function CasesSection() {
 
                   <div
                     className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                      activeCase === item.id ? "max-h-[6000px] opacity-100 pt-4 border-t border-[rgba(0,212,255,0.08)]" : "max-h-0 opacity-0"
+                      activeCase === item.id ? "max-h-[9000px] opacity-100 pt-4 border-t border-[rgba(0,212,255,0.08)]" : "max-h-0 opacity-0"
                     }`}
                     onClick={(e) => e.stopPropagation()}
                   >

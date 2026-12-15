@@ -8,7 +8,16 @@
 import { useState, useRef, useCallback } from "react";
 import { Image as ImageIcon, PlayCircle, SlidersHorizontal, Newspaper, Eye, X, ExternalLink, ChevronLeft, ChevronRight, Globe } from "lucide-react";
 
-export type ImageEvidence = { type: "image"; url: string; caption: string };
+export type ImageEvidence = {
+  type: "image";
+  url: string;
+  fallbackUrl?: string;
+  caption: string;
+  label?: string;
+  sublabel?: string;
+  badge?: string;
+  tier?: "hero" | "takeover" | "individual";
+};
 export type VideoEvidence = {
   type: "video";
   url: string; // watch URL (YouTube/Vimeo) ou caminho de arquivo .mp4
@@ -146,6 +155,26 @@ export default function EvidenceGallery({ evidences, color }: { evidences: Evide
   };
 
   const currentLightboxItem = lightboxIndex !== null ? currentItems[lightboxIndex] : null;
+  const imageItems = activeTab === "image" ? (currentItems as ImageEvidence[]) : [];
+  const hasHierarchy = activeTab === "image" && imageItems.some((item) => Boolean(item.tier));
+
+  const handleImageError = (
+    e: React.SyntheticEvent<HTMLImageElement>,
+    fallbackUrl?: string
+  ) => {
+    const img = e.currentTarget;
+    if (fallbackUrl && img.dataset.fallbackApplied !== "true") {
+      img.dataset.fallbackApplied = "true";
+      img.src = fallbackUrl;
+    }
+  };
+
+  const indexedImages = imageItems.map((item, idx) => ({ item, idx }));
+  const heroImages = indexedImages.filter(({ item }) => item.tier === "hero");
+  const takeoverImages = indexedImages.filter(({ item }) => item.tier === "takeover");
+  const individualImages = indexedImages.filter(
+    ({ item }) => item.tier === "individual" || !item.tier
+  );
 
   return (
     <div className="mt-6 pt-4 border-t border-[rgba(0,212,255,0.05)]" onClick={(e) => e.stopPropagation()}>
@@ -187,7 +216,7 @@ export default function EvidenceGallery({ evidences, color }: { evidences: Evide
       )}
 
       {/* Conteúdo: IMAGE */}
-      {activeTab === "image" && (
+      {activeTab === "image" && !hasHierarchy && (
         <div className="relative group/carousel">
           {/* Scroll Arrows */}
           <button
@@ -218,6 +247,7 @@ export default function EvidenceGallery({ evidences, color }: { evidences: Evide
                 <img
                   src={mat.url}
                   alt={mat.caption}
+                  onError={(e) => handleImageError(e, mat.fallbackUrl)}
                   className="w-full h-full object-cover opacity-85 group-hover/img:opacity-100 group-hover/img:scale-105 transition-all duration-300"
                   crossOrigin="anonymous"
                 />
@@ -230,6 +260,195 @@ export default function EvidenceGallery({ evidences, color }: { evidences: Evide
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Conteúdo: IMAGE HIERÁRQUICO (Foto Principal → Take Over → Influenciadores Individuais) */}
+      {activeTab === "image" && hasHierarchy && (
+        <div className="space-y-6">
+          {/* Nível 1: Foto Principal */}
+          {heroImages.length > 0 && (
+            <div>
+              <div className="flex items-center gap-2 mb-2.5">
+                <span
+                  className="font-mono-tech text-[0.58rem] uppercase tracking-widest px-2 py-0.5 border"
+                  style={{ color, borderColor: `${color}45`, backgroundColor: `${color}12` }}
+                >
+                  01 • Foto Principal
+                </span>
+                <span className="font-mono-tech text-[0.6rem] uppercase tracking-wider text-[#8892A4]">
+                  Visão Geral da Ação
+                </span>
+              </div>
+              <div className="space-y-3">
+                {heroImages.map(({ item, idx }) => (
+                  <div
+                    key={idx}
+                    className="relative w-full aspect-[3/2] sm:aspect-[16/10] bg-[#0F1623] border border-[rgba(0,212,255,0.22)] group/img cursor-zoom-in overflow-hidden rounded-lg shadow-lg"
+                    onClick={(e) => { e.stopPropagation(); setLightboxIndex(idx); }}
+                  >
+                    <img
+                      src={item.url}
+                      alt={item.caption}
+                      onError={(e) => handleImageError(e, item.fallbackUrl)}
+                      className="w-full h-full object-cover object-center opacity-95 group-hover/img:opacity-100 group-hover/img:scale-[1.03] transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080C14]/95 via-[#080C14]/20 to-transparent pointer-events-none" />
+                    {item.badge && (
+                      <div className="absolute top-3 left-3 z-10 pointer-events-none">
+                        <span
+                          className="font-mono-tech text-[0.58rem] uppercase tracking-widest px-2.5 py-1 bg-[#080C14]/85 backdrop-blur-sm border"
+                          style={{ color, borderColor: `${color}50` }}
+                        >
+                          {item.badge}
+                        </span>
+                      </div>
+                    )}
+                    <div className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-[#080C14]/80 border border-[rgba(0,212,255,0.25)] flex items-center justify-center text-[#00D4FF] opacity-80 group-hover/img:opacity-100 transition-opacity">
+                      <Eye size={14} />
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 p-3.5 sm:p-4 z-10">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
+                        <span className="font-display font-700 text-sm sm:text-base text-[#F0F4FF] tracking-tight">
+                          {item.label ?? item.caption}
+                        </span>
+                      </div>
+                      <p className="font-mono-tech text-[0.6rem] sm:text-[0.65rem] text-[#8892A4] leading-snug">
+                        {item.sublabel ?? item.caption}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Nível 2: Take Over */}
+          {takeoverImages.length > 0 && (
+            <div>
+              <div className="flex items-center gap-2 mb-2.5">
+                <span
+                  className="font-mono-tech text-[0.58rem] uppercase tracking-widest px-2 py-0.5 border"
+                  style={{ color: "#C9A84C", borderColor: "rgba(201,168,76,0.45)", backgroundColor: "rgba(201,168,76,0.1)" }}
+                >
+                  02 • Take Over
+                </span>
+                <span className="font-mono-tech text-[0.6rem] uppercase tracking-wider text-[#8892A4]">
+                  Redes Oficiais em Tempo Real
+                </span>
+              </div>
+              <div className="space-y-3">
+                {takeoverImages.map(({ item, idx }) => (
+                  <div
+                    key={idx}
+                    className="grid grid-cols-1 sm:grid-cols-[200px_1fr] bg-[#0B111D] border border-[rgba(0,212,255,0.16)] hover:border-[rgba(0,212,255,0.38)] group/img cursor-zoom-in overflow-hidden rounded-lg shadow-lg transition-colors duration-300"
+                    onClick={(e) => { e.stopPropagation(); setLightboxIndex(idx); }}
+                  >
+                    <div className="relative bg-[#060910] flex items-center justify-center p-2.5 border-b sm:border-b-0 sm:border-r border-[rgba(0,212,255,0.1)]">
+                      <div className="relative w-full max-w-[190px] aspect-[9/16] overflow-hidden rounded border border-[rgba(0,212,255,0.18)] bg-[#080C14]">
+                        <img
+                          src={item.url}
+                          alt={item.caption}
+                          onError={(e) => handleImageError(e, item.fallbackUrl)}
+                          className="w-full h-full object-cover object-top opacity-95 group-hover/img:opacity-100 group-hover/img:scale-[1.03] transition-all duration-500"
+                        />
+                        <div className="absolute inset-0 bg-black/25 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                          <Eye size={20} className="text-[#00D4FF]" />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-4 flex flex-col justify-between gap-3">
+                      <div>
+                        <span
+                          className="inline-block font-mono-tech text-[0.58rem] uppercase tracking-widest px-2 py-0.5 mb-2.5 border"
+                          style={{ color, borderColor: `${color}40`, backgroundColor: `${color}10` }}
+                        >
+                          {item.badge ?? "Take Over • Tempo Real"}
+                        </span>
+                        <h4 className="font-display font-700 text-sm sm:text-base text-[#F0F4FF] mb-1.5 leading-snug">
+                          {item.label ?? "Take Over Oficial"}
+                        </h4>
+                        <p className="text-xs text-[#8892A4] font-outfit leading-relaxed">
+                          {item.sublabel ?? item.caption}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-between pt-2.5 border-t border-[rgba(0,212,255,0.08)]">
+                        <span className="font-mono-tech text-[0.6rem] uppercase tracking-wider text-[#00D4FF]">
+                          {item.caption}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono-tech text-[0.58rem] uppercase tracking-wider text-[#8892A4] group-hover/img:text-[#00D4FF] transition-colors flex-shrink-0 ml-2">
+                          <Eye size={12} /> Ampliar
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Nível 3: Influenciadores Individuais */}
+          {individualImages.length > 0 && (
+            <div>
+              <div className="flex items-center gap-2 mb-2.5">
+                <span
+                  className="font-mono-tech text-[0.58rem] uppercase tracking-widest px-2 py-0.5 border"
+                  style={{ color: "#FF6B35", borderColor: "rgba(255,107,53,0.45)", backgroundColor: "rgba(255,107,53,0.1)" }}
+                >
+                  03 • Influenciadores Individuais
+                </span>
+                <span className="font-mono-tech text-[0.6rem] uppercase tracking-wider text-[#8892A4]">
+                  Elenco &amp; Produção ({individualImages.length} fotos)
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {individualImages.map(({ item, idx }) => (
+                  <div
+                    key={idx}
+                    className="relative aspect-[2/3] bg-[#0F1623] border border-[rgba(0,212,255,0.14)] hover:border-[rgba(0,212,255,0.42)] group/img cursor-zoom-in overflow-hidden rounded-lg shadow-md transition-colors duration-300"
+                    onClick={(e) => { e.stopPropagation(); setLightboxIndex(idx); }}
+                  >
+                    <img
+                      src={item.url}
+                      alt={item.caption}
+                      onError={(e) => handleImageError(e, item.fallbackUrl)}
+                      className="w-full h-full object-cover object-top opacity-95 group-hover/img:opacity-100 group-hover/img:scale-105 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080C14]/95 via-[#080C14]/25 to-transparent pointer-events-none" />
+                    {item.badge && (
+                      <div className="absolute top-2 left-2 z-10 pointer-events-none">
+                        <span className="font-mono-tech text-[0.5rem] uppercase tracking-widest px-1.5 py-0.5 bg-[#080C14]/85 backdrop-blur-sm border border-[rgba(0,212,255,0.28)] text-[#00D4FF]">
+                          {item.badge}
+                        </span>
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none">
+                      <div className="w-9 h-9 rounded-full bg-[#080C14]/85 border border-[rgba(0,212,255,0.35)] flex items-center justify-center text-[#00D4FF]">
+                        <Eye size={16} />
+                      </div>
+                    </div>
+                    {/* Etiqueta visual sobre o card + legenda */}
+                    <div className="absolute bottom-0 left-0 right-0 p-2.5 z-10">
+                      <div
+                        className="border-l-2 pl-2"
+                        style={{ borderColor: color }}
+                      >
+                        <div className="font-display font-700 text-xs sm:text-[0.8rem] text-[#F0F4FF] leading-tight">
+                          {item.label ?? item.caption}
+                        </div>
+                        {item.sublabel && (
+                          <div className="font-mono-tech text-[0.52rem] uppercase tracking-wider text-[#8892A4] mt-0.5 truncate">
+                            {item.sublabel}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -390,7 +609,11 @@ export default function EvidenceGallery({ evidences, color }: { evidences: Evide
           {/* Media Container */}
           <div
             className={`relative w-full max-w-5xl flex items-center justify-center rounded overflow-hidden shadow-2xl ${
-              currentLightboxItem.type === "before_after" ? "" : "aspect-video border border-[rgba(0,212,255,0.2)] bg-black"
+              currentLightboxItem.type === "before_after"
+                ? ""
+                : currentLightboxItem.type === "image"
+                  ? "h-[74vh] max-h-[820px] border border-[rgba(0,212,255,0.2)] bg-[#080C14]/95"
+                  : "aspect-video border border-[rgba(0,212,255,0.2)] bg-black"
             }`}
             onClick={(e) => e.stopPropagation()}
           >
@@ -404,10 +627,11 @@ export default function EvidenceGallery({ evidences, color }: { evidences: Evide
 
             {currentLightboxItem.type === "image" ? (
               <img
+                key={currentLightboxItem.url}
                 src={currentLightboxItem.url}
                 alt={currentLightboxItem.caption}
+                onError={(e) => handleImageError(e, currentLightboxItem.fallbackUrl)}
                 className="max-w-full max-h-full object-contain w-auto h-auto"
-                crossOrigin="anonymous"
               />
             ) : currentLightboxItem.type === "video" ? (
               <div className="w-full h-full aspect-video bg-black flex items-center justify-center">
